@@ -69,14 +69,6 @@ input:focus,select:focus,textarea:focus{outline:2px solid #f6b77b;outline-offset
 
 
 
-/* Nombre de la mesa visible en pedidos */
-.order-admin-card .order-admin-head h3,
-.order-admin-card .order-admin-head h3 * {
-    color: #382116 !important;
-    -webkit-text-fill-color: #382116 !important;
-    opacity: 1 !important;
-}
-
 
 /* Corregir nombre de mesa en pedidos */
 .order-admin-card .order-admin-head h3 {
@@ -84,6 +76,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid #f6b77b;outline-offset
     -webkit-text-fill-color: #382116 !important;
     opacity: 1 !important;
 }
+
 
 
 
