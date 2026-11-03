@@ -1,0 +1,68 @@
+:root{font-family:system-ui,Segoe UI,sans-serif;color:#2b261f;background:#f8f5ef}*{box-sizing:border-box}body{margin:0}header{background:#39291f;color:white;padding:18px max(22px,5vw);display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}.brand{font-weight:800;font-size:1.4rem}.brand small{display:block;font-size:.72rem;font-weight:400;color:#e7d8c7}nav{display:flex;gap:8px;flex-wrap:wrap}button,.btn{border:0;background:#d77828;color:white;padding:10px 15px;border-radius:8px;cursor:pointer;font-weight:650}button:hover{filter:brightness(.94)}nav button{background:#695043}main{max-width:1200px;margin:26px auto;padding:0 20px;min-height:70vh}h1{margin:0 0 8px}h2{margin-top:0}.muted{color:#746c63}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:15px;margin:20px 0}.card,.box{background:white;border:1px solid #e6ded2;border-radius:13px;padding:20px;box-shadow:0 3px 12px #38270f09}.metric{font-size:1.6rem;font-weight:750;color:#a34f16}.layout{display:grid;grid-template-columns:210px 1fr;gap:20px}.sidebar{display:flex;flex-direction:column;gap:8px;align-self:start}.sidebar button{text-align:left;background:#584437}.sidebar button.active{background:#c56821}.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}label{display:flex;flex-direction:column;gap:6px;font-size:.9rem;font-weight:650}input,select,textarea{padding:11px;border:1px solid #d5ccbf;border-radius:7px;width:100%;font:inherit}form{display:grid;gap:14px}table{border-collapse:collapse;width:100%;font-size:.9rem}th,td{text-align:left;padding:11px;border-bottom:1px solid #eee4d8}th{background:#faf3e9}.tablewrap{overflow:auto}footer{text-align:center;color:#84786a;padding:28px}.notice{padding:13px;border-radius:8px;background:#fff1d9;margin:14px 0}.error{background:#ffe6e6;color:#8c1f1f}.success{background:#e5f5e9;color:#206a35}.pill{display:inline-block;padding:5px 9px;border-radius:30px;background:#f3e1ce}.row{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.login{max-width:430px;margin:40px auto}.hint{font-size:.85rem;color:#756e66}@media(max-width:760px){.layout{grid-template-columns:1fr}.sidebar{flex-direction:row;overflow:auto}.sidebar button{white-space:nowrap}}
+
+/* Etapa 4: identidad visual ANARANJADO */
+:root{--orange:#f97316;--dark:#321e14;--cream:#fff9f2;--green:#168354}
+body{background:linear-gradient(180deg,#fff7ee 0,#f9f5f0 240px,#faf7f3 100%);color:#32251d}
+header{background:linear-gradient(110deg,#2c1a12,#513020);box-shadow:0 6px 22px #38200f20;position:sticky;top:0;z-index:10}
+.brand{display:flex;align-items:center;gap:11px;letter-spacing:.045em}.brand-logo{width:43px;height:43px;object-fit:contain}.brand small{letter-spacing:0}
+nav button{background:#ffffff1a;border:1px solid #ffffff20}nav button:hover{background:#ffffff30}
+main{max-width:1370px;margin:30px auto}.box,.card,.product-card{border:1px solid #f0e3d5;box-shadow:0 10px 30px #633c1810;border-radius:17px}
+button,.btn{background:var(--orange);border-radius:10px;transition:filter .15s,transform .15s}button:active{transform:scale(.98)}button:disabled{opacity:.55;cursor:not-allowed}
+.btn-secondary{background:#f1e8de;color:#4c3526}.btn-danger{background:#b7352b}
+.sidebar{background:#342117;border-radius:16px;padding:12px;gap:5px}.sidebar button{background:transparent;color:#f8ece0;padding:13px;text-align:left}.sidebar button.active{background:linear-gradient(100deg,#e66c14,#ff9037);color:white}
+.metric{color:#bf5d12;font-size:1.75rem}.cards .card{border-top:3px solid #f4a35d}
+.dashboard-intro,.section-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:20px}.dashboard-mark{font-size:3.2rem;background:#ffebd6;border-radius:20px;padding:15px}.eyebrow{font-size:.72rem;font-weight:800;letter-spacing:.18em;color:#dc6918}
+.hero{display:flex;justify-content:space-between;align-items:center;gap:24px;background:linear-gradient(110deg,#3c2418,#85502d);color:white;border-radius:22px;padding:clamp(25px,5vw,58px);min-height:240px}.hero h1{font-size:clamp(2rem,4vw,3.5rem);max-width:650px;line-height:1.08}.hero p{color:#f5e5d5}.hero-art{font-size:clamp(4rem,10vw,8rem)}
+.category-chips{display:flex;gap:9px;overflow:auto;padding:20px 0 6px}.chip{white-space:nowrap;background:white;border:1px solid #ecd8c7;color:#553722}.chip.active{background:#f97316;color:white}
+.product-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px;margin:18px 0}.product-card{background:white;overflow:hidden;min-width:0}.product-card>img,.product-placeholder{width:100%;height:172px;object-fit:cover;background:#f5e8d9}.product-placeholder{display:grid;place-items:center;font-size:3.8rem}.product-info{padding:16px}.product-info h3{margin:7px 0}.product-info p{min-height:36px;font-size:.88rem}.category-label{font-size:.73rem;color:#c26019;font-weight:800;text-transform:uppercase;letter-spacing:.08em}.product-info button{margin-top:12px}
+input:focus,select:focus,textarea:focus{outline:2px solid #f6b77b;outline-offset:1px}.box{margin-bottom:18px}
+@media(max-width:760px){header{position:static}.dashboard-intro{align-items:flex-start}.dashboard-mark{display:none}.hero-art{display:none}.sidebar{flex-direction:row;overflow:auto}.layout{grid-template-columns:minmax(0,1fr)}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.product-card>img,.product-placeholder{height:120px}.product-info{padding:11px}}
+
+/* Etapa 5 · Reportes interactivos */
+.report-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:13px;align-items:end}
+.report-controls label{font-size:.83rem}.report-controls button{min-height:43px}
+.report-chart-wrap{position:relative;height:340px;max-width:100%}.report-chart-wrap canvas{max-width:100%}
+.report-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.report-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:18px 0}
+.report-kpi{background:#fff;border:1px solid #f0e3d5;border-radius:15px;padding:17px}
+.report-kpi small{display:block;color:#76665b;font-weight:600}.report-kpi strong{display:block;color:#a95316;font-size:1.5rem;margin-top:7px}
+.report-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(270px,1fr);gap:15px}
+.report-table td:last-child,.report-table th:last-child{text-align:right}
+.report-note{padding:12px 14px;background:#fff4e4;border-radius:10px;font-size:.84rem;color:#654a31}
+@media(max-width:850px){.report-grid{grid-template-columns:1fr}.report-chart-wrap{height:280px}}
+
+/* Logo de la asociación en el panel principal */
+.dashboard-mark{display:flex;align-items:center;justify-content:center;width:112px;height:112px;min-width:112px;padding:5px;background:transparent;border-radius:50%;overflow:hidden}
+.dashboard-mark img{display:block;width:100%;height:100%;object-fit:contain}
+@media(max-width:760px){.dashboard-mark{display:flex;width:74px;height:74px;min-width:74px;padding:2px}}
+
+/* Etapa 7: pedidos de mesa más claros */
+.mesa-product .product-info{display:flex;flex-direction:column;gap:6px;min-height:190px}
+.mesa-product .product-info h3{font-size:1.05rem;line-height:1.3;margin:3px 0}
+.mesa-product .product-info p{margin:2px 0;line-height:1.45;flex:1;min-height:0}
+.mesa-product-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;flex-wrap:wrap}
+.mesa-quantity,.mesa-cart-actions{display:flex;align-items:center;gap:10px}
+.mesa-quantity button,.mesa-cart-actions button{padding:7px 12px;min-width:35px;font-size:1.05rem}
+.mesa-cart-line{display:flex;align-items:center;justify-content:space-between;gap:14px;border-bottom:1px solid #f0e3d5;padding:12px 0;flex-wrap:wrap}
+.mesa-cart-line .muted{font-size:.82rem;margin-top:4px}
+#mesaCarrito{position:relative;border-top:3px solid #f97316}
+#mesaCarrito #sendOrder{width:100%;max-width:400px}
+[hidden]{display:none!important}
+@media(max-width:760px){.mesa-product .product-info{min-height:0}.mesa-quantity{gap:5px}.mesa-quantity button{padding:7px 9px}}
+
+/* Etapa 8: panel de pedidos legible y con detalles */
+.order-admin-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px}
+.order-admin-card{background:#fff;border:1px solid #efdac8;border-radius:18px;overflow:hidden;box-shadow:0 5px 20px #6b3a1710}
+.order-admin-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:20px 20px 16px;background:#fffaf5;border-bottom:1px solid #f1e2d4}
+.order-admin-head h3{margin:4px 0 6px;font-size:1.3rem}.order-number{color:#b65a17;font-size:.82rem;font-weight:800}.order-date{font-size:.84rem;color:#76665b}
+.order-state{font-size:.8rem;font-weight:700;border-radius:30px;padding:7px 11px;background:#ffead7;color:#92501c;white-space:nowrap}
+.order-state-paid{background:#dcfce7;color:#166534}.order-state-cancelled{background:#fee2e2;color:#991b1b}
+.order-warning{margin:12px 20px 0;padding:9px 12px;background:#fff3cd;border-radius:9px;font-size:.84rem;color:#80520d}
+.order-section-label{font-size:.72rem;font-weight:800;letter-spacing:.08em;color:#a27552;padding:18px 20px 7px}
+.order-products{padding:0 20px}.order-product{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:14px;align-items:center;padding:13px 0;border-bottom:1px solid #f2e8df}
+.order-product-main strong{display:block;font-size:.96rem}.order-product-main small,.order-description{display:block;color:#74675e;font-size:.83rem;line-height:1.4;margin-top:4px}.order-product-qty{font-weight:800;color:#9b5a2e;background:#fff2e7;padding:5px 9px;border-radius:8px}.order-product-price{white-space:nowrap;font-size:.9rem}
+.order-total{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;background:#fff9f2;font-weight:700}.order-total strong{font-size:1.25rem;color:#9c4b0d}
+.order-controls{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:18px 20px 8px}.order-controls label{min-width:0;font-size:.85rem}.order-controls select{width:100%;margin-top:5px}
+.order-update{margin:8px 20px 20px}.order-admin-grid>p{grid-column:1/-1}
+@media(max-width:850px){.order-admin-grid{grid-template-columns:1fr}}
+@media(max-width:450px){.order-controls{grid-template-columns:1fr}.order-product{gap:7px}.order-product-price{font-size:.8rem}}
