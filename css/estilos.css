@@ -68,11 +68,13 @@ input:focus,select:focus,textarea:focus{outline:2px solid #f6b77b;outline-offset
 @media(max-width:450px){.order-controls{grid-template-columns:1fr}.order-product{gap:7px}.order-product-price{font-size:.8rem}}
 
 
-/* Corregir color del nombre de la mesa */
-.order-admin-head h3 {
+
+/* Nombre de la mesa visible en pedidos */
+.order-admin-card .order-admin-head h3,
+.order-admin-card .order-admin-head h3 * {
     color: #382116 !important;
-    font-size: 24px;
-    font-weight: 800;
-    margin: 6px 0;
+    -webkit-text-fill-color: #382116 !important;
+    opacity: 1 !important;
 }
+
 
