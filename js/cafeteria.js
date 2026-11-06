@@ -95,3 +95,4 @@ export async function renderCafeteria({db,role,target,money,escape,notice}) {
     } catch(err) {msg.innerHTML=notice('No se pudo guardar la venta: '+err.message,'notice error');button.disabled=false;}
   });
 }
+
