@@ -75,3 +75,4 @@ export async function renderMenuMesa({db,token,app,money,escape,notice}){
   else{sent=true;renderProducts();renderCart();btn.hidden=true;msg.innerHTML=notice(`Pedido #${data} enviado. Espera la confirmación del personal. Paga directamente en la cafetería.`,'notice success')}
  };
 }
+
