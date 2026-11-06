@@ -80,3 +80,28 @@ input:focus,select:focus,textarea:focus{outline:2px solid #f6b77b;outline-offset
 
 
 
+
+/* Navegación renovada ANARANJADO: solo afecta al panel administrativo */
+.layout{grid-template-columns:minmax(230px,252px) minmax(0,1fr);align-items:start;gap:22px}
+.layout #content{min-width:0}
+.sidebar{position:sticky;top:16px;display:flex;flex-direction:column;gap:0;overflow:hidden;background:linear-gradient(160deg,#39281f 0%,#503627 60%,#3a281f 100%);border:1px solid #6b4935;border-radius:18px;box-shadow:0 12px 30px #38270f24;padding:14px;color:#f9eee1}
+.sidebar-brand{display:flex;align-items:center;gap:11px;padding:11px 9px 18px;border-bottom:1px solid #ffffff26;margin-bottom:10px}
+.sidebar-brand-icon{display:grid;place-items:center;width:40px;height:40px;flex-shrink:0;background:#d9792d;border-radius:12px;font-size:21px}
+.sidebar-brand strong{display:block;font-size:.94rem;letter-spacing:.065em;color:#fff}
+.sidebar-brand small{display:block;color:#dfc5ad;font-size:.72rem;margin-top:3px}
+.sidebar-group{display:flex;flex-direction:column;gap:3px;padding:8px 0}
+.sidebar-group+.sidebar-group{border-top:1px solid #ffffff17}
+.sidebar-group-title{font-size:.67rem;font-weight:800;letter-spacing:.13em;color:#dfb88e;padding:9px 11px 6px}
+.sidebar button.sidebar-link{width:100%;display:flex;align-items:center;gap:11px;text-align:left;background:transparent;color:#f1e3d5;border:1px solid transparent;border-radius:10px;padding:10px 11px;font-size:.84rem;font-weight:580;line-height:1.35;transition:background .15s,border-color .15s,transform .15s}
+.sidebar button.sidebar-link:hover{background:#ffffff16;filter:none;transform:translateX(2px)}
+.sidebar button.sidebar-link.active{background:linear-gradient(90deg,#df822e,#bd5e20);color:white;border-color:#efab69;box-shadow:0 3px 10px #1b0d0633;font-weight:750}
+.sidebar-icon{width:23px;min-width:23px;display:inline-flex;align-items:center;justify-content:center;font-size:17px;line-height:1}
+.sidebar-label{flex:1}
+.sidebar-active-dot{width:6px;height:6px;background:#fff5df;border-radius:50%;flex-shrink:0}
+.sidebar-footer{font-size:.72rem;text-align:center;color:#d8bba0;padding:16px 4px 6px;border-top:1px solid #ffffff24;margin-top:7px}
+@media(max-width:760px){.layout{grid-template-columns:minmax(0,1fr)}.sidebar{position:static;padding:12px}.sidebar-group{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.sidebar-group-title{grid-column:1/-1}.sidebar button.sidebar-link{padding:10px 8px;font-size:.78rem;gap:6px}.sidebar-icon{min-width:20px;width:20px}.sidebar-brand{padding-bottom:12px}.sidebar-footer{padding-top:10px}}
+@media(max-width:380px){.sidebar-group{grid-template-columns:1fr}}
+
+
+
+
