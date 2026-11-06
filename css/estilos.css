@@ -105,3 +105,10 @@ input:focus,select:focus,textarea:focus{outline:2px solid #f6b77b;outline-offset
 
 
 
+
+/* Etapa 12: inventario más claro y fácil de editar */
+.inv-heading{margin-bottom:17px}.inv-heading h2{margin:5px 0}.inv-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-bottom:18px}.inv-stat{padding:18px;background:#fff;border:1px solid #efdfcf;border-radius:15px}.inv-stat small{display:block;color:#77665a}.inv-stat strong{display:block;font-size:1.8rem;color:#a7531b;margin-top:5px}.inv-forms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.inv-form{background:#fffaf5;padding:16px;border:1px solid #f0e2d3;border-radius:13px;align-content:start}.inv-form h4{margin:0}.inv-filters{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px;margin:16px 0}.inv-table td{vertical-align:middle}.inv-status{display:inline-block;padding:6px 10px;border-radius:20px;font-size:.78rem;font-weight:700;white-space:nowrap}.inv-status.good{background:#e8f5eb;color:#17653b}.inv-status.low{background:#fff0da;color:#955411}.inv-current{display:flex;justify-content:space-between;align-items:center;background:#fff7ed;padding:16px;border-radius:12px;margin:12px 0}.inv-current strong{font-size:1.7rem;color:#a7531b}.inv-modes{display:flex;gap:14px;flex-wrap:wrap}.inv-modes label{display:flex;flex-direction:row;align-items:center;gap:7px;font-weight:500}.inv-modes input{width:auto}.inv-preview{background:#f4eee7;border-radius:10px;padding:12px}.inv-detail{display:block;color:#827467;margin-top:4px}.inv-table button{white-space:nowrap}@media(max-width:800px){.inv-stats,.inv-forms,.inv-filters{grid-template-columns:1fr}.inv-modes{flex-direction:column}}
+
+
+
+
