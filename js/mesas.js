@@ -38,10 +38,11 @@ export async function renderPedidos({db,role,target,money,escape,notice}){
 export async function renderMenuMesa({db,token,app,money,escape,notice}){
  const {data,error}=await db.from('menu_items').select('id,nombre,descripcion,precio,categoria,imagen_url').eq('activo',true).order('nombre');
  if(error){app.innerHTML=notice('No se pudo cargar el menú: '+error.message,'notice error');return}
- const items=data||[],cart=new Map();
- const preferred=['Cafés','Cafés filtrados','Sodas','Bebidas','Gaseosas','Bebidas frías','Cerveza','Cerveza artesanal','Jugos naturales','Sándwiches','Canastillas','Chocolates','Tortas','Postres','Pasabocas','Otros'];
- const available=[...new Set(items.map(i=>i.categoria||'Otros'))];
- const categories=['Todos',...preferred.filter(c=>available.includes(c)),...available.filter(c=>!preferred.includes(c))];
+ const {data:catRows,error:catError}=await db.from('menu_categorias').select('nombre').eq('activa',true).order('nombre');
+ if(catError){app.innerHTML=notice('No se pudieron cargar las categorías: '+catError.message,'notice error');return}
+ const active=new Set((catRows||[]).map(c=>c.nombre));
+ const items=(data||[]).filter(i=>active.has(i.categoria||'Otros')),cart=new Map();
+ const categories=['Todos',...new Set(items.map(i=>i.categoria||'Otros'))];
  let selected='Todos',sent=false;
  app.innerHTML=`<section class="hero"><div><span class="eyebrow">CAFETERÍA ANARANJADO</span><h1>Haz tu pedido desde la mesa</h1><p>Explora nuestras categorías, agrega productos y envía tu pedido. El pago se realiza con la encargada.</p></div><div class="hero-art">☕</div></section>
  <nav class="category-chips" id="mesaCategorias" aria-label="Categorías del menú">${categories.map(c=>`<button type="button" class="chip ${c==='Todos'?'active':''}" data-category="${escape(c)}">${escape(c)}</button>`).join('')}</nav>
