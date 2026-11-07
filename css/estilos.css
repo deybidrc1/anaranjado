@@ -115,3 +115,9 @@ input:focus,select:focus,textarea:focus{outline:2px solid #f6b77b;outline-offset
 
 /* Etapa 13: gestor de categorías */
 .menu-cat-form{display:flex;align-items:end;gap:12px;flex-wrap:wrap;margin:14px 0}.menu-cat-form label{flex:1;min-width:190px}.menu-cat-list{display:grid;gap:8px}.menu-cat-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 12px;background:#fff9f1;border:1px solid #ecddcc;border-radius:10px}.menu-cat-row span{font-weight:650}.menu-cat-row small{font-size:.75rem;color:#806c5a;margin-left:8px}.menu-cat-row>div{display:flex;gap:6px;flex-wrap:wrap}.menu-cat-row button{font-size:.8rem;padding:8px 10px}@media(max-width:600px){.menu-cat-row{align-items:start;flex-direction:column}}
+
+/* Etapa 14: acciones para retirar/restaurar productos sin borrar historial */
+.inv-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.inv-actions .inv-retire{border-color:#e5b8ac;color:#963c28;background:#fff8f5}
+.inv-actions .inv-retire:hover{background:#ffebe5}
+@media(max-width:600px){.inv-actions{flex-direction:column;align-items:stretch}}
