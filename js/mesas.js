@@ -44,7 +44,7 @@ export async function renderMenuMesa({db,token,app,money,escape,notice}){
  const items=(data||[]).filter(i=>active.has(i.categoria||'Otros')),cart=new Map();
  const categories=['Todos',...new Set(items.map(i=>i.categoria||'Otros'))];
  let selected='Todos',sent=false;
- app.innerHTML=`<section class="hero"><div><span class="eyebrow">CAFETERÍA ANARANJADO</span><h1>Haz tu pedido desde la mesa</h1><p>Explora nuestras categorías, agrega productos y envía tu pedido. El pago se realiza con la encargada.</p></div><div class="hero-art">☕</div></section>
+ app.innerHTML=`<section class="hero"><div><span class="eyebrow">CAFETERÍA ANARANYAO</span><h1>Haz tu pedido desde la mesa</h1><p>Explora nuestras categorías, agrega productos y envía tu pedido. El pago se realiza con la encargada.</p></div><div class="hero-art">☕</div></section>
  <nav class="category-chips" id="mesaCategorias" aria-label="Categorías del menú">${categories.map(c=>`<button type="button" class="chip ${c==='Todos'?'active':''}" data-category="${escape(c)}">${escape(c)}</button>`).join('')}</nav>
  <div id="mesaProductos" class="product-grid"></div>
  <section class="box" id="mesaCarrito"><h2>Tu pedido</h2><div id="cartItems" class="muted">Aún no has seleccionado productos.</div><p id="cartTotal"><strong>Total: ${money(0)}</strong></p><button id="sendOrder" type="button">Enviar pedido a cafetería</button><div id="orderMsg" role="status" aria-live="polite"></div></section>`;
