@@ -23,7 +23,7 @@ export async function renderInventario({db,role,target,money,escape,notice}){
  function draw(){
   const q=target.querySelector('#invSearch').value.toLocaleLowerCase(),area=target.querySelector('#invArea').value,estado=target.querySelector('#invEstado').value;
   const filtered=stocks.filter(x=>(!q||x.nombre.toLocaleLowerCase().includes(q))&&(!area||x.area===area)&&(!estado||(estado==='activo'?x.activo:!x.activo)));
-  body.innerHTML=filtered.map(x=>`<tr><td><strong>${escape(x.nombre)}</strong></td><td>${escape(x.area)}</td><td><strong>${x.cantidad}</strong> und.</td><td><span class="inv-status ${x.activo?'good':'low'}">${x.activo?'Activo':'Retirado'}</span></td>${can?`<td class="inv-actions">${x.activo?`<button class="btn-secondary" data-adjust="${x.area}|${x.id}" type="button">Editar cantidad</button><button class="btn-secondary inv-retire" data-toggle="${x.area}|${x.id}" type="button">Retirar</button>`:`<button class="btn-secondary" data-toggle="${x.area}|${x.id}" type="button">Restaurar</button>`}</td>`:''}</tr>`).join('')||`<tr><td colspan="${can?5:4}">No se encontraron productos.</td></tr>`;
+  body.innerHTML=filtered.map(x=>`<tr><td><strong>${escape(x.nombre)}</strong></td><td>${escape(x.area)}</td><td><strong>${x.cantidad}</strong> und.</td><td><span class="inv-status ${x.activo?'good':'low'}">${x.activo?'Activo':'Retirado'}</span></td>${can?`<td class="inv-actions">${x.activo?`<button class="btn-secondary" data-adjust="${x.area}|${x.id}" type="button">Editar cantidad</button><button class="btn-secondary inv-retire" data-toggle="${x.area}|${x.id}" type="button">Retirar</button>`:`<button class="btn-secondary" data-toggle="${x.area}|${x.id}" type="button">Restaurar</button>`}<button class="btn-danger" data-delete-stock="${x.area}|${x.id}" type="button">Eliminar totalmente</button></td>`:''}</tr>`).join('')||`<tr><td colspan="${can?5:4}">No se encontraron productos.</td></tr>`;
   if(can){
    body.querySelectorAll('[data-adjust]').forEach(b=>b.onclick=()=>openEditor(b.dataset.adjust));
    body.querySelectorAll('[data-toggle]').forEach(b=>b.onclick=async()=>{
@@ -36,6 +36,7 @@ export async function renderInventario({db,role,target,money,escape,notice}){
     if(r.error){alert('No se pudo cambiar el estado: '+r.error.message);b.disabled=false;}
     else await renderInventario({db,role,target,money,escape,notice});
    });
+   body.querySelectorAll('[data-delete-stock]').forEach(b=>b.onclick=async()=>{const item=stocks.find(x=>`${x.area}|${x.id}`===b.dataset.deleteStock);if(!item)return;if(!confirm(`¿Eliminar definitivamente "${item.nombre}" del inventario? Se perderá su ficha de existencias. El historial de movimientos se conservará.`))return;b.disabled=true;const {error}=await db.rpc('eliminar_registro_inventario',{p_area:item.area,p_id:Number(item.id)});if(error){alert('No se pudo eliminar: '+error.message);b.disabled=false;}else await renderInventario({db,role,target,money,escape,notice});});
   }
  }
  for(const id of ['invSearch','invArea','invEstado'])target.querySelector('#'+id).addEventListener(id==='invSearch'?'input':'change',draw);draw();
