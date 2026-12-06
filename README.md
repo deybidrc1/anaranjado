@@ -164,20 +164,24 @@ La base de datos utiliza PostgreSQL mediante Supabase. Su estructura se ha compl
 
 Para una instalación desde una base de datos que ya tiene aplicadas las etapas anteriores, se deben conservar los scripts y respetar el orden de las migraciones.
 
-**Migraciones principales:**
+**Migraciones disponibles en el repositorio (orden numérico):**
 
-| Etapa | Archivo SQL | Función |
+| Orden | Archivo SQL | Función |
 |---|---|---|
-| Etapa inicial | `esquema.sql` | Creación de la estructura inicial. |
-| Etapa 4 | `etapa4_diseno_caja.sql` | Diseño, categorías, fotografías y caja diaria. |
-| Etapa 15 | `etapa15_sedes_trilladora.sql` | Incorporación de la separación entre Cafetería y Trilladora. |
-| Etapa 16 | `etapa16_cajas_reportes_sedes.sql` | Cajas y reportes independientes por sede. |
+| 1 | [`esquema.sql`](sql/esquema.sql) | Estructura inicial y roles |
+| 2 | [`etapa3_mesas_pedidos.sql`](sql/etapa3_mesas_pedidos.sql) | Mesas y pedidos QR |
+| 3 | [`etapa4_diseno_caja.sql`](sql/etapa4_diseno_caja.sql) | Categorías, imágenes y caja |
+| 4 | [`etapa8_detalles_pedidos.sql`](sql/etapa8_detalles_pedidos.sql) | Descripción histórica de pedidos |
+| 5 | [`etapa9_productos_especiales.sql`](sql/etapa9_productos_especiales.sql) | Presentaciones de café |
+| 6 | [`etapa10_registros_historicos.sql`](sql/etapa10_registros_historicos.sql) | Registros históricos |
+| 7 | [`etapa11_inventario_contactos_tostion.sql`](sql/etapa11_inventario_contactos_tostion.sql) | Inventarios, contactos y tostión |
+| 8 | [`etapa12_inventario_mejorado.sql`](sql/etapa12_inventario_mejorado.sql) | Ajustes exactos de inventario |
+| 9 | [`etapa13_categorias_menu.sql`](sql/etapa13_categorias_menu.sql) | Categorías editables |
+| 10 | [`etapa14_retirar_productos.sql`](sql/etapa14_retirar_productos.sql) | Retiro y reactivación de inventario |
+| 11 | [`etapa15_sedes_trilladora.sql`](sql/etapa15_sedes_trilladora.sql) | Separación de sedes |
+| 12 | [`etapa16_cajas_reportes_sedes.sql`](sql/etapa16_cajas_reportes_sedes.sql) | Caja y reportes por sede |
 
-**Importante:** los scripts deben ejecutarse según el estado actual de la base de datos. No se deben volver a ejecutar los esquemas iniciales ni las migraciones que ya fueron aplicadas.
-
-Para una base de datos que ya cuenta con las etapas anteriores, la etapa 15 debe ejecutarse después de las modificaciones previas y la etapa 16 después de la etapa 15.
-
-La etapa 5 y la etapa 6 no requieren migraciones SQL adicionales.
+Antes de instalar, revisar los scripts y probar la secuencia en un proyecto Supabase separado. En una base existente, ejecutar únicamente las migraciones pendientes, después de respaldar los datos. Algunos scripts no son idempotentes. Las etapas 5 y 6 no requieren SQL adicional. Comprobar la configuración y el funcionamiento de la base de datos antes de publicar la aplicación.
 
 ### 4.4. Ejecución local
 
@@ -227,6 +231,14 @@ Cuando se reemplaza una fotografía, el archivo anterior no se elimina automáti
 
 ## 6. Actualizaciones y modificaciones implementadas
 
+### Etapa 1 – Estructura inicial
+
+`sql/esquema.sql` define perfiles, roles, menú, ventas de cafetería, movimientos de café, órdenes de trilla, gastos y clientes. Habilita RLS y la función `my_role()`. Los usuarios se crean manualmente en Supabase Auth y se les asigna un perfil.
+
+### Etapa 3 – Mesas, códigos QR y pedidos
+
+`sql/etapa3_mesas_pedidos.sql` crea mesas con token UUID, pedidos y detalles. La función `crear_pedido_mesa` permite recibir pedidos públicos y valida la mesa y los productos. `actualizar_pedido_mesa` gestiona estados y registra ventas al marcar un pedido como pagado. La administración de mesas está reservada al rol administrador según las políticas del script.
+
 ### Etapa 4 – Diseño, categorías, fotografías y caja diaria
 
 Se incorporaron las funcionalidades para administrar categorías, fotografías de productos y caja diaria.
@@ -275,6 +287,34 @@ Se organizaron los pedidos en las pestañas Hoy, Pendientes e Historial.
 La consulta de pedidos recupera los últimos 500 registros. Para historiales extensos se requiere incorporar paginación.
 
 Esta etapa no requiere modificaciones adicionales de la base de datos.
+
+### Etapa 8 – Detalles de pedidos
+
+`sql/etapa8_detalles_pedidos.sql` añade la descripción del producto a `pedido_detalles` y actualiza la función de creación de pedidos. Conserva los registros anteriores; las descripciones originales que no se almacenaron no pueden recuperarse con certeza.
+
+### Etapa 9 – Presentaciones de cafés especiales
+
+`sql/etapa9_productos_especiales.sql` incorpora gramos por bolsa y cantidad de bolsas en `movimientos_cafe`, amplía la precisión de los kilogramos y valida cantidades positivas. No crea inventario por sí sola.
+
+### Etapa 10 – Registros históricos
+
+`sql/etapa10_registros_historicos.sql` crea una tabla independiente para digitalizar ingresos y gastos procedentes de cuadernos físicos, con fecha, actividad, concepto, valor y observaciones. Estos registros no alteran automáticamente la caja ni el inventario actual. La interfaz se encuentra en `js/historicos.js`.
+
+### Etapa 11 – Inventarios, contactos y tostión
+
+`sql/etapa11_inventario_contactos_tostion.sql` incorpora inventarios de cafetería y cafés especiales, historial de movimientos, proveedores y el campo de tipo de tostión. Incluye funciones para ajustes y creación de productos especiales. Los módulos `js/inventario.js` y `js/contactos.js` permiten gestionar existencias y contactos. El inventario parte del stock registrado al implementar la actualización.
+
+### Etapa 12 – Inventario mejorado
+
+`sql/etapa12_inventario_mejorado.sql` incorpora `establecer_inventario`, que valida cantidades y motivos, bloquea la fila durante el ajuste y registra el movimiento de auditoría. Requiere la etapa 11.
+
+### Etapa 13 – Categorías editables
+
+`sql/etapa13_categorias_menu.sql` crea `menu_categorias`, migra categorías existentes y establece políticas de lectura y edición. Permite gestionar categorías desde el módulo administrativo sin depender exclusivamente de una lista fija.
+
+### Etapa 14 – Retiro y reactivación de productos
+
+`sql/etapa14_retirar_productos.sql` añade el estado activo a los inventarios y la función `cambiar_estado_inventario`, que registra cambios de estado sin borrar ventas ni movimientos históricos. Requiere las etapas 11 y 12. La eliminación permanente se incorpora posteriormente en la etapa 15.
 
 ### Etapa 15 – Separación de cafetería y trilladora
 
@@ -330,7 +370,68 @@ Las cajas existentes se conservan y quedan asignadas a cafetería. La migración
 
 
 
-## 7. Mantenimiento y recomendaciones
+## 7. Arquitectura y documentación técnica
+
+```mermaid
+flowchart LR
+  U[Personal y clientes] --> N[Navegador / HTML CSS JavaScript]
+  H[Netlify] --> N
+  G[GitHub] --> H
+  N --> A[Supabase Auth]
+  N --> D[API y funciones RPC]
+  D --> P[(PostgreSQL / RLS)]
+  N --> S[Supabase Storage]
+```
+
+La aplicación utiliza una arquitectura cliente-servicios gestionados; sin servidor de aplicación propio. La selección de sede se conserva en el navegador y organiza los módulos, pero no constituye por sí sola una frontera de autorización. Las políticas de acceso se basan principalmente en roles, no en asignaciones individuales por sede.
+
+### Estructura del repositorio
+
+| Ruta | Responsabilidad |
+|---|---|
+| `index.html`, `css/estilos.css`, `img/` | Interfaz, estilos y recursos gráficos |
+| `js/app.js`, `js/supabase.js`, `js/config.js` | Navegación, sesión, conexión y configuración pública |
+| `js/cafeteria.js`, `js/menuadmin.js`, `js/mesas.js` | Ventas, menú y pedidos QR |
+| `js/especiales.js`, `js/inventario.js`, `js/trilladora.js` | Café, existencias y operación de trilladora |
+| `js/contactos.js`, `js/historicos.js` | Clientes, proveedores y registros históricos |
+| `js/caja.js`, `js/reportes.js`, `js/reportes_sedes.js` | Caja y consultas estadísticas |
+| `sql/` | Esquema y migraciones de base de datos |
+
+### Tablas de la base de datos
+
+| Área | Tablas |
+|---|---|
+| Acceso | `profiles` |
+| Menú y pedidos | `menu_items`, `menu_categorias`, `mesas`, `pedidos_mesa`, `pedido_detalles` |
+| Operaciones | `ventas_cafeteria`, `movimientos_cafe`, `ordenes_trilla`, `gastos`, `caja_diaria` |
+| Inventarios | `inventario_cafeteria`, `inventario_especiales`, `inventario_movimientos` |
+| Trilladora | `inventario_trilladora`, `productos_trilladora`, `ventas_trilladora` |
+| Contactos e históricos | `clientes`, `proveedores`, `registros_historicos` |
+
+### Acceso y seguridad
+
+Los scripts definen los roles `admin`, `encargada` y `consulta`. Los tres pueden consultar registros autorizados; administrador y encargada pueden realizar operaciones de escritura según cada política o RPC. La creación y edición de mesas se reserva al administrador. El menú público y la creación de pedidos por token constituyen accesos específicos sin inicio de sesión. No debe habilitarse registro público de personal. Verificar las políticas y permisos efectivos en Supabase, especialmente las consultas anónimas que invocan `my_role()`.
+
+### Consideraciones técnicas
+
+- La caja de etapa 16 calcula efectivo esperado como base más ventas en efectivo de la sede; no descuenta gastos ni incluye automáticamente todos los movimientos de café o servicios de trilla. No equivale a una conciliación financiera integral.
+- La separación por sede no demuestra aislamiento de datos entre usuarios de distintas sedes.
+- Para realizar respaldos, exportar la base y conservar los archivos de Storage por separado; comprobar la restauración en un entorno de prueba antes de intervenir producción.
+- Comprobar el funcionamiento de Supabase y Netlify después de cada actualización.
+
+### Pruebas funcionales de referencia
+
+| Prueba | Resultado esperado | Resultado obtenido |
+|---|---|---|
+| Inicio de sesión y roles | Acceso según perfil | Pendiente de registrar |
+| Pedido QR | Pedido asociado a mesa activa y detalle correcto | Pendiente de registrar |
+| Pago de pedido | Registro de venta sin duplicación | Pendiente de registrar |
+| Ajuste de inventario | Cantidad actualizada y movimiento registrado | Pendiente de registrar |
+| Caja por sede | Apertura y cierre independientes | Pendiente de registrar |
+| Reportes | Filtros y totales coherentes con registros | Pendiente de registrar |
+| Acceso no autorizado | Operación rechazada por políticas o RPC | Pendiente de registrar |
+
+## 8. Mantenimiento y recomendaciones
 
 Para conservar la integridad de la información se recomienda:
 
@@ -345,7 +446,7 @@ Para conservar la integridad de la información se recomienda:
 
 ---
 
-## 8. Información académica
+## 9. Información académica
 
 **Nombre del proyecto:** ANARANJADO  
 **Modalidad:** Proyecto aplicado  
