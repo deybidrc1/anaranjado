@@ -328,40 +328,9 @@ Las cajas existentes se conservan y quedan asignadas a cafetería. La migración
 
 ---
 
-## 7. Consideraciones y limitaciones
 
-El sistema está orientado al apoyo de los procesos internos de la asociación. Por esta razón, deben tenerse en cuenta las siguientes consideraciones:
 
-### Caja y movimientos financieros
-
-- La versión actual no registra retiros de efectivo, devoluciones, propinas ni movimientos de caja ajenos a las ventas.
-- No se realiza conciliación bancaria.
-- No se bloquea el registro de ventas después del cierre.
-- La diferencia de caja puede verse afectada por movimientos que no estén registrados en el sistema.
-- Las cajas no contemplan todavía gastos pagados directamente desde efectivo, cartera ni otros ajustes.
-
-### Reportes
-
-- Los reportes presentan información registrada, no estados financieros oficiales.
-- Los servicios de trilla se presentan como servicios registrados, no como pagos confirmados.
-- Las compras y ventas de cafés especiales se basan en movimientos registrados y no incluyen un estado de cobro.
-- Las fechas utilizadas corresponden a las fechas de registro.
-- Los resultados no representan utilidad neta, balance contable ni declaración tributaria.
-- No se incluyen todos los costos asociados al inventario.
-
-### Pedidos
-
-- La consulta de pedidos recupera hasta 500 registros.
-- Se recomienda incorporar paginación para historiales de varios meses.
-- Los pedidos QR requieren controles antiabuso adicionales antes de habilitar el servicio al público sin restricciones.
-
-### Facturación
-
-La aplicación no cuenta con integración de facturación electrónica de la DIAN.
-
----
-
-## 8. Mantenimiento y recomendaciones
+## 7. Mantenimiento y recomendaciones
 
 Para conservar la integridad de la información se recomienda:
 
@@ -376,7 +345,7 @@ Para conservar la integridad de la información se recomienda:
 
 ---
 
-## 9. Información académica
+## 8. Información académica
 
 **Nombre del proyecto:** ANARANJADO  
 **Modalidad:** Proyecto aplicado  
