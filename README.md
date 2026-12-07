@@ -367,7 +367,19 @@ Cada sede puede realizar su apertura y cierre en la misma fecha de forma indepen
 Las cajas existentes se conservan y quedan asignadas a cafetería. La migración no modifica ni elimina las ventas históricas.
 
 ---
+### Etapa 17 – Fortalecimiento de seguridad
 
+**Archivo:** `sql/etapa17_fortalecimiento_seguridad.sql`
+
+**Fecha:** 7 de diciembre de 2026.
+
+- Revisión técnica de las 17 funciones SQL.
+- Fortalecimiento de las validaciones de autorización en 11 funciones.
+- Tratamiento explícito de roles nulos mediante COALESCE.
+- Restricción de ejecución anónima de funciones administrativas.
+- Conservación de los permisos necesarios para el menú público y los pedidos mediante QR.
+- Verificación de las políticas RLS y pruebas de autorización por roles.
+- Comprobación de los permisos de inserción de metadatos en el almacenamiento de imágenes.
 
 
 ## 7. Arquitectura y documentación técnica
